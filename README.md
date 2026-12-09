@@ -104,10 +104,14 @@ https://github.com/user-attachments/assets/ebff498c-25b7-4662-8750-8d6e35661963
 
 Download the `.deb` for your system and architecture from the [latest release of this fork](https://github.com/vroby65/bcon/releases/latest). The release notes list the package variants and their checksums. Packages republished unchanged from upstream are identified there.
 
+Or download and install from the terminal (Linux Mint 22.x / Ubuntu 24.04+ / Debian 13 on x86-64):
+
 ```bash
-# Example: Linux Mint 22.x / Ubuntu 24.04+ / Debian 13 on x86-64
-sudo apt install ./bcon_amd64.deb
+curl -fLO https://github.com/vroby65/bcon/releases/latest/download/bcon_amd64.deb &&
+  sudo apt install ./bcon_amd64.deb
 ```
+
+For Linux Mint 21.x, Ubuntu 22.04, or Debian 12 on x86-64, use `bcon_legacy_amd64.deb` in both commands. For ARM64, use the matching `arm64` package from the release.
 
 To try bcon without changing boot services, switch to an unused text console (for example **Ctrl+Alt+F3**), log in, then run:
 
