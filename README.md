@@ -1,12 +1,11 @@
 # bcon
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/sanohiro/bcon/actions/workflows/ci.yml/badge.svg)](https://github.com/sanohiro/bcon/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/sanohiro/bcon)](https://github.com/sanohiro/bcon/releases/latest)
+[![Release](https://img.shields.io/github/v/release/vroby65/bcon)](https://github.com/vroby65/bcon/releases/latest)
 
 GPU-accelerated terminal emulator for Linux console (TTY) — no X11/Wayland required.
 
-**[Documentation](docs/)** · **[Installation](docs/installation.md)** · **[Configuration](docs/configuration.md)** · **[Japanese](README.ja.md)**
+**[Releases](https://github.com/vroby65/bcon/releases/latest)** · **[Actions](https://github.com/vroby65/bcon/actions)** · **[Documentation](docs/)** · **[Installation](#quick-start)** · **[Configuration](docs/configuration.md)** · **[Japanese](README.ja.md)**
 
 - **GPU-rendered text** — OpenGL ES via DRM/KMS for sharp, smooth rendering
 - **Sixel & Kitty graphics** — display images directly in your terminal
@@ -25,7 +24,7 @@ Look around — the only thing running on your X11/Wayland session might be a te
 
 ### What bcon does
 
-bcon includes **built-in split panes and tabs** — no need for tmux or screen for basic multiplexing. This is important because terminal multiplexers often break Kitty graphics protocol passthrough, defeating bcon's image rendering capabilities.
+bcon can divide a single Linux console into **independent terminal panes**, side by side or stacked, and group panes into tabs. Each pane runs its own shell or program. bcon handles the layout and renders Kitty graphics directly, so no tmux or screen is needed for this. See [Keybinds](docs/keybinds.md) for your keyboard preset.
 
 **Enjoy your CLI life.**
 
@@ -103,23 +102,20 @@ https://github.com/user-attachments/assets/ebff498c-25b7-4662-8750-8d6e35661963
 
 ## Quick Start
 
-For Japanese environment (CJK fonts + fcitx5 IME), see [Japanese Environment Setup](docs/installation.md#japanese-environment-setup) instead.
+Download the `.deb` for your system and architecture from the [latest release of this fork](https://github.com/vroby65/bcon/releases/latest). The release notes list the package variants and their checksums. Packages republished unchanged from upstream are identified there.
 
 ```bash
-# 1. Install
-curl -fsSL https://sanohiro.github.io/bcon/install.sh | sudo sh
-sudo apt install bcon
-
-# 2. (Optional) Install Nerd Font for icons (yazi, lsd, etc.)
-#    See: docs/configuration.md#nerd-fonts-icons
-
-# 3. Generate config & enable service
-sudo bcon --init-config=system,vim    # or: system,emacs / system,jp / system,vim,jp
-sudo systemctl disable getty@tty2
-sudo systemctl enable --now bcon@tty2
-
-# 4. Switch to bcon: Ctrl+Alt+F2
+# Example: Linux Mint 22.x / Ubuntu 24.04+ / Debian 13 on x86-64
+sudo apt install ./bcon_amd64.deb
 ```
+
+To try bcon without changing boot services, switch to an unused text console (for example **Ctrl+Alt+F3**), log in, then run:
+
+```bash
+bcon --backend=seatd
+```
+
+For a login session, a system service, Japanese input, or building from source, see the [installation guide](docs/installation.md). Its APT repository instructions are for upstream, not this fork.
 
 ## Documentation
 
@@ -136,7 +132,7 @@ sudo systemctl enable --now bcon@tty2
 - glibc 2.34 or newer — Ubuntu 22.04+, Debian 12 (bookworm)+, Raspberry Pi OS (bookworm, 64-bit)+
 
 See [Supported Systems](docs/installation.md#supported-systems) for which build
-applies to your distribution. The installer picks it automatically.
+applies to your distribution. Choose the matching package on the fork’s release page.
 
 ## Limitations
 
@@ -148,6 +144,8 @@ applies to your distribution. The installer picks it automatically.
 MIT
 
 ## Acknowledgments
+
+This is a fork of [sanohiro/bcon](https://github.com/sanohiro/bcon).
 
 Inspired by:
 - [Ghostty](https://github.com/ghostty-org/ghostty)
